@@ -356,7 +356,7 @@ class InterleavingTracer(Tracer):
         # If positional arguments were passed directly to a tracer, assume one invoker
         if self.args:
 
-            invoker = self.invoke(*self.args, _info=self.info.copy())
+            invoker = self.invoke(*self.args, _info=self.info.copy(), **self.kwargs)
             
             invoker.__exit__(ExitTracingException, None, None)
 
